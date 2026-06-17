@@ -1,0 +1,119 @@
+    //Queue
+    Queue<string> queue = new Queue<string>();
+    queue.Enqueue("First");
+    queue.Enqueue("Second");
+    queue.Enqueue("Third");
+    queue.Dequeue(); // Removes "First"
+    foreach (var item in queue)
+    {
+        Console.WriteLine(item);
+    }
+
+    //PriorityQueue
+    PriorityQueue<int, string> pq = new PriorityQueue<int, string>();
+    pq.Enqueue(2, "Task 2");
+    pq.Enqueue(1, "Task 1");
+    pq.Enqueue(3, "Task 3");
+    while (pq.Count > 0)
+    {
+        //print the int and string aswell and level of priority
+        var item = pq.Dequeue();
+        Console.WriteLine($"Priority: {item}, Task: {item}");
+
+
+
+    }
+
+    //jaggered array
+    int[][] jaggedArray = new int[3][];
+    jaggedArray[0] = new int[] { 1, 2, 3 };
+    jaggedArray[1] = new int[] { 4, 5 };
+    jaggedArray[2] = new int[] { 6, 7, 8, 9 };
+    foreach (var array in jaggedArray)
+    {
+        Console.WriteLine(string.Join(", ", array));
+    }
+
+    //2D array
+    int[,] twoDArray = new int[2, 3] { { 1, 2, 3 }, { 4, 5, 6 } };
+    for (int i = 0; i < twoDArray.GetLength(0); i++)
+    {
+        for (int j = 0; j < twoDArray.GetLength(1); j++)
+        {
+            Console.Write(twoDArray[i, j] + " ");
+        }
+        Console.WriteLine();
+    }
+
+    //stack
+    Stack<string> stack = new Stack<string>();
+    stack.Push("First");
+    stack.Push("Second");
+    stack.Push("Third");
+    while (stack.Count > 0)
+    {
+        stack.Peek(); // Check the top element without removing it
+        Console.WriteLine(stack.Pop());
+    }
+
+    //Dictionary 
+    Dictionary<int, string> dict = new Dictionary<int, string>();
+    dict.Add(1, "One");
+    dict.Add(2, "Two");
+    dict.Add(3, "Three");
+    foreach (var kvp in dict)
+    {
+        Console.WriteLine($"Key: {kvp.Key}, Value: {kvp.Value}");
+    }
+
+    //SortedDictionary
+    SortedDictionary<int, string> sortedDict = new SortedDictionary<int, string>();
+    sortedDict.Add(3, "Three");
+    sortedDict.Add(1, "One");
+    sortedDict.Add(2, "Two");
+    foreach (var kvp in sortedDict)
+    {
+        Console.WriteLine($"Key: {kvp.Key}, Value: {kvp.Value}");
+    }
+
+    //HashSet
+    HashSet<string> hashSet = new HashSet<string>();
+    hashSet.Add("Apple");
+    hashSet.Add("Banana");
+    hashSet.Add("Apple"); // Duplicate, will not be added
+    foreach (var item in hashSet)
+    {
+        Console.WriteLine(item);
+    }
+
+    //LinkedList
+    LinkedList<int> linkedList = new LinkedList<int>();
+    linkedList.AddLast(1);
+    linkedList.AddLast(2);
+    linkedList.AddLast(3);
+    linkedList.AddFirst(5);
+    linkedList.AddAfter(linkedList.Find(2), 4);
+    foreach (var item in linkedList)
+    {
+        Console.WriteLine(item);
+    }
+
+    Dictionary<string, List<string>> standardGraph = new Dictionary<string, List<string>>
+    {
+        { "Aiden", new List<string> { "Byron", "Chris" } },
+        { "Byron", new List<string> { "Chris", "Daniel"} },
+        { "Chris", new List<string> { "Enrique", "Daniel" } },
+        { "Daniel", new List<string> { "Byron" } },
+        { "Enrique", new List<string> { "Chris" } }
+    };
+
+    foreach (var node in standardGraph)
+    {
+        Console.WriteLine($"{node.Key}");
+        foreach (var edge in node.Value)
+        {
+            Console.WriteLine($"    {edge}");
+        }
+        Console.WriteLine("");
+    }
+}
